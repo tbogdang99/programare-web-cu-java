@@ -1,0 +1,190 @@
+
+### LAB 8 - JPA & Hibernate
+### Event Planner REST API
+
+@baseUrl = http://localhost:8080
+@eventId = 4
+
+
+### ========================================
+### 1. READ OPERATIONS
+### ========================================
+
+### GET - All events
+
+GET {{baseUrl}}/api/events
+Accept: application/json
+
+
+### GET - Event by ID
+
+GET {{baseUrl}}/api/events/{{eventId}}
+Accept: application/json
+
+
+### GET - Event not found (404)
+
+GET {{baseUrl}}/api/events/9999
+Accept: application/json
+
+
+### ========================================
+### 2. CREATE EVENT
+### ========================================
+
+### POST - Create event
+### Hibernate generates the INSERT statement.
+### Notice the generated ID and default status PLANNED.
+
+POST {{baseUrl}}/api/events
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "JPA Workshop",
+  "category": "Technology"
+}
+
+
+### POST - Create event with explicit status
+### Demonstrates @Enumerated(EnumType.STRING).
+
+POST {{baseUrl}}/api/events
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Hibernate Conference",
+  "category": "Education",
+  "status": "ACTIVE"
+}
+
+
+### ========================================
+### 3. UPDATE EVENT
+### ========================================
+
+### PUT - Update event
+### Set @eventId to an ID returned by POST.
+### Hibernate generates the UPDATE statement.
+### The existing status is preserved.
+
+PUT {{baseUrl}}/api/events/{{eventId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Advanced JPA Workshop",
+  "category": "Java"
+}
+
+
+### ========================================
+### 4. DELETE EVENT
+### ========================================
+
+### DELETE - Remove event
+### WARNING: Deletes the event specified by @eventId.
+### Use a test event created with POST.
+
+DELETE {{baseUrl}}/api/events/{{eventId}}
+Accept: application/json
+
+
+### ========================================
+### 5. FILTERING AND SUMMARY
+### ========================================
+
+### GET - All event categories
+
+GET {{baseUrl}}/api/categories
+Accept: application/json
+
+
+### GET - Filter events by category
+
+GET {{baseUrl}}/api/events?category=Technology
+Accept: application/json
+
+
+### GET - Filter events by another category
+
+GET {{baseUrl}}/api/events?category=Education
+Accept: application/json
+
+
+### GET - Filter events by unknown category
+
+GET {{baseUrl}}/api/events?category=Unknown
+Accept: application/json
+
+
+### GET - Events summary
+
+GET {{baseUrl}}/api/events/summary
+Accept: application/json
+
+
+### ========================================
+### 6. VALIDATION
+### ========================================
+
+### POST - Validation: blank name (400)
+
+POST {{baseUrl}}/api/events
+Content-Type: application/json
+
+{
+  "name": "",
+  "category": "Technology"
+}
+
+
+### POST - Validation: name too short (400)
+
+POST {{baseUrl}}/api/events
+Content-Type: application/json
+
+{
+  "name": "AB",
+  "category": "Technology"
+}
+
+
+### POST - Validation: blank category (400)
+
+POST {{baseUrl}}/api/events
+Content-Type: application/json
+
+{
+  "name": "Java Conference",
+  "category": ""
+}
+
+
+### PUT - Validation: invalid event (400)
+
+PUT {{baseUrl}}/api/events/{{eventId}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "category": "Education"
+}
+
+
+### ========================================
+### 7. HTTP HEADERS - REVIEW FROM LAB 7
+### ========================================
+
+### GET - Client information with custom header
+
+GET {{baseUrl}}/api/client-info
+Accept: application/json
+X-Client: IntelliJ
+
+
+### GET - Client information without custom header
+
+GET {{baseUrl}}/api/client-info
+Accept: application/json
