@@ -1,0 +1,91 @@
+
+### LAB 9 - Exercise 1: Derived Query Methods
+
+### Create an ACTIVE event
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "Spring Boot Workshop",
+  "category": "Technology",
+  "status": "ACTIVE"
+}
+
+### Create a PLANNED event
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "Java Conference",
+  "category": "Technology",
+  "status": "PLANNED"
+}
+
+### Find events by category (case-insensitive)
+GET http://localhost:8080/api/events?category=technology
+
+### Find events by category and status
+GET http://localhost:8080/api/events?category=technology&status=ACTIVE
+
+### LAB 9 - Exercise 2.1: JPQL
+
+### Search events by name (case-insensitive)
+GET http://localhost:8080/api/events?keyword=spring
+
+### Search using part of a name
+GET http://localhost:8080/api/events?keyword=java
+
+### Search with no matching events
+GET http://localhost:8080/api/events?keyword=python
+
+
+### LAB 9 - Exercise 2.2: Native SQL
+
+### Count events in Technology category
+GET http://localhost:8080/api/events/count?category=Technology
+
+### Count events (case-insensitive)
+GET http://localhost:8080/api/events/count?category=technology
+
+### Count events in a category without records
+GET http://localhost:8080/api/events/count?category=Sports
+
+
+
+### LAB 9 - Exercise 3: @Modifying and @Transactional
+
+### Activate a PLANNED event
+# Replace 2 with the actual ID of Java Conference
+PATCH http://localhost:8080/api/events/2/activate
+
+### Verify the updated status
+GET http://localhost:8080/api/events/2
+
+
+### LAB 9 - Exercise 4: Transactions and Rollback
+
+### 1. Successful transaction - COMMIT
+POST http://localhost:8080/api/transactions/events?simulateFailure=false
+
+### 2. Failed transaction - ROLLBACK
+POST http://localhost:8080/api/transactions/events?simulateFailure=true
+
+### 3. Verify which events were saved
+GET http://localhost:8080/api/events?keyword=Transaction
+
+### 4. Verify rollback event was not saved
+GET http://localhost:8080/api/events?keyword=Rollback
+
+
+### LAB 9 - Bonus: REQUIRED vs REQUIRES_NEW
+
+### 1. Outer transaction fails, inner transaction commits
+POST http://localhost:8080/api/transactions/propagation
+
+### 2. Verify outer transaction was rolled back
+GET http://localhost:8080/api/events?keyword=Bonus%20Outer
+
+### 3. Verify inner transaction was committed
+GET http://localhost:8080/api/events?keyword=Bonus%20Inner
+da
+
